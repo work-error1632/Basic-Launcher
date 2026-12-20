@@ -3,10 +3,12 @@ package com.example
 import android.app.Activity
 import android.appwidget.AppWidgetManager
 import android.content.Intent
+import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -125,7 +127,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.isNavigationBarContrastEnforced = false
+            window.isStatusBarContrastEnforced = false
+        }
         // Render real Android system static or live wallpaper behind transparent window
         window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
 
@@ -167,6 +176,13 @@ class MainActivity : ComponentActivity() {
                         // Some OEM devices disable cross-window blur
                     }
                 }
+            }
+
+            // Keep system bar icons legible over light or dark themes while bars stay transparent
+            LaunchedEffect(useDarkTheme) {
+                val controller = WindowInsetsControllerCompat(window, window.decorView)
+                controller.isAppearanceLightStatusBars = !useDarkTheme
+                controller.isAppearanceLightNavigationBars = !useDarkTheme
             }
 
             // Hide or show the system status bar cleanly while allowing transient swipe-down peek
