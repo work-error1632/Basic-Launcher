@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Basic Launcher</string>
+    <string name="device_admin_label">Basic Launcher Lock</string>
+    <string name="device_admin_description">Allows Basic Launcher to lock your screen when you perform the lock gesture. No other device controls are requested or used.</string>
+    <string name="home_hint">Swipe up for apps · Long press for settings</string>
+    <string name="widget_edit_done">Done</string>
+    <string name="widget_edit_add">Add widget</string>
+    <string name="search_apps_hint">Search</string>
+    <string name="section_pinned">Pinned</string>
+    <string name="section_recent">Recent</string>
+    <string name="section_all_apps">All apps</string>
+    <string name="empty_search_title">No matching apps</string>
+    <string name="empty_search_subtitle">Try another name or clear your search.</string>
+    <string name="settings_title">Settings</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "Basic Launcher",
+  "description": "A minimalist, widget-driven, gesture-controlled Android launcher designed for calm and intentional phone use.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
